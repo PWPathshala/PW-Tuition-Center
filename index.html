@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Batches</title>
+  <title>PW Tuition Center Batches</title>
   <style>
     :root { --accent: #4f46e5; }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-    body { background: #f8fafc; color: #0f172a; min-height: 100vh; padding: 24px 16px 96px; display: flex; justify-content: center; }
+    body { background: #f8fafc; color: #0f172a; min-height: 100vh; padding: 24px 16px 145px; display: flex; justify-content: center; }
     .container { width: 100%; max-width: 520px; }
     .header { text-align: center; margin-bottom: 22px; }
 
@@ -36,9 +36,13 @@
 
     .status { text-align: center; color: #64748b; padding: 32px 0; font-size: 0.95rem; }
 
-    .cta-bar { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(8px); border-top: 1px solid #e2e8f0; padding: 12px 16px; display: flex; justify-content: center; z-index: 100; }
-    .cta-btn { width: 100%; max-width: 520px; display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--accent); color: #ffffff; text-decoration: none; font-weight: 600; font-size: 1rem; padding: 13px 20px; border-radius: 12px; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25); transition: opacity 0.15s, transform 0.15s; }
+    /* Sticky Bottom CTA Bar */
+    .cta-bar { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px); border-top: 1px solid #e2e8f0; padding: 10px 16px 12px; display: flex; justify-content: center; z-index: 100; }
+    .cta-stack { width: 100%; max-width: 520px; display: flex; flex-direction: column; gap: 8px; }
+    .cta-btn { width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--accent); color: #ffffff; text-decoration: none; font-weight: 600; font-size: 0.98rem; padding: 12px 20px; border-radius: 12px; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.22); transition: opacity 0.15s, transform 0.15s; }
     .cta-btn:hover { opacity: 0.92; transform: translateY(-1px); }
+    .cta-btn-secondary { width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; background: #ffffff; color: var(--accent); border: 1.5px solid var(--accent); text-decoration: none; font-weight: 600; font-size: 0.98rem; padding: 11px 20px; border-radius: 12px; transition: background 0.15s, transform 0.15s; }
+    .cta-btn-secondary:hover { background: #eef2ff; transform: translateY(-1px); }
     .hidden { display: none !important; }
   </style>
 </head>
@@ -61,7 +65,10 @@
   </div>
 
   <div id="cta-bar" class="cta-bar hidden">
-    <a id="cta-link" href="#" target="_blank" rel="noopener noreferrer" class="cta-btn"></a>
+    <div class="cta-stack">
+      <a id="cta-link" href="#" target="_blank" rel="noopener noreferrer" class="cta-btn hidden"></a>
+      <a id="call-link" href="#" class="cta-btn-secondary hidden"></a>
+    </div>
   </div>
 
   <script>
@@ -85,11 +92,15 @@
       // 5. Filter buttons (agar filters nahi chahiye toh [] khaali chhod dein)
       filters: ["All", "NEET", "JEE", "Foundation"],
 
-      // 6. Neeche wala CTA Button (agar button nahi chahiye toh ctaText ko "" khaali chhod dein)
-      ctaText: "📞 Request a Callback",
+      // 6. Primary CTA Button (agar nahi chahiye toh ctaText ko "" khaali chhod dein)
+      ctaText: "Request a Callback",
       ctaUrl: "https://lp.pw.live/Tuition-center-Admission",
 
-      // 7. Theme Color (Default Indigo: #4f46e5)
+      // 7. Secondary Call CTA Button (agar nahi chahiye toh callPhone ko "" khaali chhod dein)
+      callText: "📞 Connect with Us",
+      callPhone: "07314626947",
+
+      // 8. Theme Color (Default Indigo: #4f46e5)
       accentColor: "#4f46e5"
     };
     // ========================================================
@@ -107,11 +118,24 @@
       document.getElementById('logo-wrap').classList.add('hidden');
     }
 
+    let visibleCtas = 0;
     if (CONFIG.ctaText && CONFIG.ctaUrl) {
       const ctaLink = document.getElementById('cta-link');
       ctaLink.textContent = CONFIG.ctaText;
       ctaLink.href = CONFIG.ctaUrl;
+      ctaLink.classList.remove('hidden');
+      visibleCtas++;
+    }
+    if (CONFIG.callText && CONFIG.callPhone) {
+      const callLink = document.getElementById('call-link');
+      callLink.textContent = CONFIG.callText;
+      callLink.href = `tel:${CONFIG.callPhone}`;
+      callLink.classList.remove('hidden');
+      visibleCtas++;
+    }
+    if (visibleCtas > 0) {
       document.getElementById('cta-bar').classList.remove('hidden');
+      document.body.style.paddingBottom = visibleCtas === 2 ? '145px' : '96px';
     } else {
       document.body.style.paddingBottom = '32px';
     }
